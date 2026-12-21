@@ -50,11 +50,11 @@ async function main() {
   const rows = page.locator(".row");
   check("148 colour rows", (await rows.count()) === 148, String(await rows.count()));
   check("148 colour swatches", (await page.locator(".row").count()) === 148);
-  check("9 colour groups", (await page.locator("section.group").count()) === 9,
-    String(await page.locator("section.group").count()));
+  check("9 colour groups", (await page.locator(".group").count()) === 9,
+    String(await page.locator(".group").count()));
   check("no table markup", (await page.locator("table, tr, td, th").count()) === 0);
   check("no sticky labels bar", (await page.locator(".labels").count()) === 0);
-  check("one script tag", (await page.locator("script").count()) === 1);
+  check("two script tags (data + app)", (await page.locator("script").count()) === 2);
   check("page title names Color Book", (await page.title()).includes("Color Book"), await page.title());
 
   /* groups and their counts */
@@ -65,7 +65,7 @@ async function main() {
   for (let i = 0; i < EXPECTED_GROUPS.length; i++) {
     const [label, want] = EXPECTED_GROUPS[i];
     const got = Number(await page.locator(".group-head .group-count").nth(i).innerText());
-    const inSection = await page.locator("section.group").nth(i).locator(".row").count();
+    const inSection = await page.locator(".group").nth(i).locator(".row").count();
     check(`${label}: count label ${want} and ${want} rows`, got === want && inSection === want,
       `label ${got}, rows ${inSection}`);
   }
@@ -75,8 +75,8 @@ async function main() {
     total.reduce((sum, n) => sum + Number(n), 0) === 148, total.join(" + "));
 
   /* a known row */
-  const firstRow = page.locator("section.group").first().locator(".row").first();
-  check("first group starts with a red", (await page.locator("section.group").first().getAttribute("id")) === "red");
+  const firstRow = page.locator(".group").first().locator(".row").first();
+  check("first group starts with a red", (await page.locator(".group").first().getAttribute("id")) === "red");
   check("a row shows three codes", (await firstRow.locator(".code").count()) === 3);
   check("every row shows three codes", (await page.locator(".row").evaluateAll(
     (rows) => rows.every((r) => r.querySelectorAll(".code").length === 3))));
@@ -89,8 +89,8 @@ async function main() {
   check("aliceblue rgb is rgb(240, 248, 255)", rgbOf.trim() === "rgb(240, 248, 255)", rgbOf);
   check("aliceblue hsl is hsl(208, 100%, 97%)", hslOf.trim() === "hsl(208, 100%, 97%)", hslOf);
   check("neutrals contain black and white",
-    (await page.locator("section#neutral .name", { hasText: /^black$/ }).count()) === 1 &&
-    (await page.locator("section#neutral .name", { hasText: /^white$/ }).count()) === 1);
+    (await page.locator("#neutral .name", { hasText: /^black$/ }).count()) === 1 &&
+    (await page.locator("#neutral .name", { hasText: /^white$/ }).count()) === 1);
 
   /* no filter box any more */
   check("no filter input on the page", (await page.locator("input").count()) === 0);
