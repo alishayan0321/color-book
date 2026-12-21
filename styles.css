@@ -51,7 +51,6 @@ body {
   color: var(--text);
 }
 
-
 /* ---------- one group of colours ---------- */
 
 .group { padding-top: 34px; }
@@ -171,41 +170,3 @@ body {
   opacity: 1;
   transform: translateY(0);
 }
-
-/* ---------- phone: name on one line, its three codes under it ---------- */
-
-@media (max-width: 720px) {
-  body { padding: 0 12px 48px; }
-
-  .head { padding-top: 32px; }
-  .head h1 { font-size: 26px; }
-    .group { padding-top: 26px; }
-  .group-head { flex-wrap: wrap; }
-
-  .row {
-    grid-template-columns: 32px auto;
-    grid-template-areas:
-      "chip name"
-      ".    codes";
-    gap: 4px 10px;
-    padding: 9px 0;
-  }
-
-  .row::before { width: 22px; height: 22px; }
-  .row .name { grid-area: name; }
-
-  .row .code:nth-of-type(1),
-  .row .code:nth-of-type(2),
-  .row .code:nth-of-type(3) {
-    grid-area: codes;
-    display: inline-block;
-    margin: 0 8px 0 0;
-    font-size: 11px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .toast { transition: none; }
-}
-
-

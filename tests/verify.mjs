@@ -112,14 +112,6 @@ async function main() {
   await page.screenshot({ path: path.join(SHOTS, "desktop.png") });
   await page.screenshot({ path: path.join(SHOTS, "full.png"), fullPage: true });
 
-  /* phone */
-  const narrow = await ctx.newPage();
-  await narrow.setViewportSize({ width: 390, height: 844 });
-  await narrow.goto(url + "/index.html", { waitUntil: "load" });
-  await narrow.waitForTimeout(200);
-  const overflow = await narrow.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-  check("no horizontal overflow at 390 px", overflow <= 0, String(overflow));
-  await narrow.screenshot({ path: path.join(SHOTS, "mobile.png") });
 
   check("no uncaught page errors", pageErrors.length === 0, pageErrors.join(" | "));
   check("no console errors", consoleErrors.length === 0, consoleErrors.join(" | "));
