@@ -1,4 +1,4 @@
-﻿/* Color Book - one dark page, nine colour groups, divs all the way down. */
+/* Color Book - one dark page, nine colour groups, divs all the way down. */
 
 :root {
   --bg: #0b0d0c;
@@ -23,8 +23,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* the one column every part of the page shares */
-.head,
 /* ---------- title ---------- */
 
 .head { padding: 56px 0 26px; }

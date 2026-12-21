@@ -13,6 +13,8 @@ colours.js   169 lines  every colour as [name, hex, rgb, hsl], in its group
 
 ## Run it
 
+Live: **https://alishayan0321.github.io/color-book/**
+
 Double-click `index.html`. It needs no server, no build step and no network — the three files sit
 next to it and the browser does the rest.
 
