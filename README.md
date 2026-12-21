@@ -18,13 +18,6 @@ Live: **https://alishayan0321.github.io/color-book/**
 Double-click `index.html`. It needs no server, no build step and no network — the three files sit
 next to it and the browser does the rest.
 
-## Deploy
-
-Netlify is connected to this repository: every push to main publishes the site.
-
-etlify.toml tells Netlify there is nothing to build and that the repository root is the
-published directory, so no build command is needed.
-
 ## Edit it
 
 To add or fix a colour, edit **`colours.js`**. One line is one colour:

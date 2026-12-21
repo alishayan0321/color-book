@@ -1,4 +1,0 @@
-[build]
-  publish = "."
-
-# Nothing to build: the site is four static files. Netlify copies the repo as is.
