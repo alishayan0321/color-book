@@ -6,20 +6,15 @@ Purples, Pinks, Neutrals**. Every row has the colour patch, the name, and its **
 
 ```
 index.html    23 lines  the page: title, the intro paragraph, and where the list goes
-colours.js   169 lines  every colour as [name, hex, rgb, hsl], nine groups
-app.js        39 lines  draws the list from colours.js, then copyText()
-styles.css   211 lines  the styling (dark by default)
-sources/                the upstream colour list (MIT)
-tests/                  serve.mjs (tiny server) and verify.mjs (the checks)
+styles.css   166 lines  the styling (dark by default)
+app.js        38 lines  draws the list from colours.js, then copyText()
+colours.js   169 lines  every colour as [name, hex, rgb, hsl], in its group
 ```
 
 ## Run it
 
-```
-node tests/serve.mjs 8126      # http://127.0.0.1:8126
-```
-
-Opening `index.html` straight from disk works too — nothing is downloaded.
+Double-click `index.html`. It needs no server, no build step and no network — the three files sit
+next to it and the browser does the rest.
 
 ## Edit it
 
@@ -29,22 +24,28 @@ To add or fix a colour, edit **`colours.js`**. One line is one colour:
 ["maroon", "#800000", "rgb(128, 0, 0)", "hsl(0, 100%, 25%)"],
 ```
 
-Move that line into another group's array to change which group it appears in, and change the
-number after the label in the same array header to keep the count honest. Nothing is generated:
-`index.html` and `colours.js` are the source.
-
-## Check it
-
-```
-node tests/verify.mjs
-```
-
-Headless Chrome: 33 checks — the nine groups and their counts, three codes per row, the sample
-values, clipboard copy, no console errors, and no sideways scroll on a phone.
-Screenshots land in `screenshots/`, which git ignores.
+Move that line into another group's list to change which group it appears in; the count next to
+the group name is worked out from the list itself.
 
 ## Credit
 
-Colour names and hex values come from
+The 148 colour names and hex values come from
 [bahamas10/css-color-names](https://github.com/bahamas10/css-color-names) by **Dave Eddy**, used
-under the MIT licence; the upstream JSON, README and LICENSE sit in `sources/css-color-names/`.
+under the MIT licence:
+
+> Copyright 2018 Dave Eddy <dave@daveeddy.com>
+>
+> Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+> associated documentation files (the "Software"), to deal in the Software without restriction,
+> including without limitation the rights to use, copy, modify, merge, publish, distribute,
+> sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
+> furnished to do so, subject to the following conditions:
+>
+> The above copyright notice and this permission notice shall be included in all copies or
+> substantial portions of the Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+> NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+> NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+> DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+> OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

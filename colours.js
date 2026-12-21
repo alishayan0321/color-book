@@ -1,6 +1,6 @@
 // Every colour as [name, hex, rgb, hsl], in the groups the page shows.
 var groups = [
-  ["red", "Reds", 12, [
+  ["red", "Reds", [
     ["maroon", "#800000", "rgb(128, 0, 0)", "hsl(0, 100%, 25%)"],
     ["darkred", "#8b0000", "rgb(139, 0, 0)", "hsl(0, 100%, 27%)"],
     ["brown", "#a52a2a", "rgb(165, 42, 42)", "hsl(0, 59%, 41%)"],
@@ -14,7 +14,7 @@ var groups = [
     ["tomato", "#ff6347", "rgb(255, 99, 71)", "hsl(9, 100%, 64%)"],
     ["crimson", "#dc143c", "rgb(220, 20, 60)", "hsl(348, 83%, 47%)"],
   ]],
-  ["orange", "Oranges", 27, [
+  ["orange", "Oranges", [
     ["darksalmon", "#e9967a", "rgb(233, 150, 122)", "hsl(15, 72%, 70%)"],
     ["orangered", "#ff4500", "rgb(255, 69, 0)", "hsl(16, 100%, 50%)"],
     ["coral", "#ff7f50", "rgb(255, 127, 80)", "hsl(16, 100%, 66%)"],
@@ -43,7 +43,7 @@ var groups = [
     ["darkgoldenrod", "#b8860b", "rgb(184, 134, 11)", "hsl(43, 89%, 38%)"],
     ["goldenrod", "#daa520", "rgb(218, 165, 32)", "hsl(43, 74%, 49%)"],
   ]],
-  ["yellow", "Yellows", 12, [
+  ["yellow", "Yellows", [
     ["cornsilk", "#fff8dc", "rgb(255, 248, 220)", "hsl(48, 100%, 93%)"],
     ["gold", "#ffd700", "rgb(255, 215, 0)", "hsl(51, 100%, 50%)"],
     ["khaki", "#f0e68c", "rgb(240, 230, 140)", "hsl(54, 77%, 75%)"],
@@ -57,7 +57,7 @@ var groups = [
     ["lightyellow", "#ffffe0", "rgb(255, 255, 224)", "hsl(60, 100%, 94%)"],
     ["ivory", "#fffff0", "rgb(255, 255, 240)", "hsl(60, 100%, 97%)"],
   ]],
-  ["green", "Greens", 21, [
+  ["green", "Greens", [
     ["olivedrab", "#6b8e23", "rgb(107, 142, 35)", "hsl(80, 60%, 35%)"],
     ["yellowgreen", "#9acd32", "rgb(154, 205, 50)", "hsl(80, 61%, 50%)"],
     ["darkolivegreen", "#556b2f", "rgb(85, 107, 47)", "hsl(82, 39%, 30%)"],
@@ -80,7 +80,7 @@ var groups = [
     ["mediumaquamarine", "#66cdaa", "rgb(102, 205, 170)", "hsl(160, 51%, 60%)"],
     ["aquamarine", "#7fffd4", "rgb(127, 255, 212)", "hsl(160, 100%, 75%)"],
   ]],
-  ["cyan", "Cyans", 15, [
+  ["cyan", "Cyans", [
     ["turquoise", "#40e0d0", "rgb(64, 224, 208)", "hsl(174, 72%, 56%)"],
     ["lightseagreen", "#20b2aa", "rgb(32, 178, 170)", "hsl(177, 70%, 41%)"],
     ["mediumturquoise", "#48d1cc", "rgb(72, 209, 204)", "hsl(178, 60%, 55%)"],
@@ -97,7 +97,7 @@ var groups = [
     ["cadetblue", "#5f9ea0", "rgb(95, 158, 160)", "hsl(182, 25%, 50%)"],
     ["powderblue", "#b0e0e6", "rgb(176, 224, 230)", "hsl(187, 52%, 80%)"],
   ]],
-  ["blue", "Blues", 23, [
+  ["blue", "Blues", [
     ["deepskyblue", "#00bfff", "rgb(0, 191, 255)", "hsl(195, 100%, 50%)"],
     ["lightblue", "#add8e6", "rgb(173, 216, 230)", "hsl(195, 53%, 79%)"],
     ["skyblue", "#87ceeb", "rgb(135, 206, 235)", "hsl(197, 71%, 73%)"],
@@ -122,7 +122,7 @@ var groups = [
     ["slateblue", "#6a5acd", "rgb(106, 90, 205)", "hsl(248, 53%, 58%)"],
     ["mediumslateblue", "#7b68ee", "rgb(123, 104, 238)", "hsl(249, 80%, 67%)"],
   ]],
-  ["purple", "Purples", 15, [
+  ["purple", "Purples", [
     ["mediumpurple", "#9370db", "rgb(147, 112, 219)", "hsl(260, 60%, 65%)"],
     ["rebeccapurple", "#663399", "rgb(102, 51, 153)", "hsl(270, 50%, 40%)"],
     ["blueviolet", "#8a2be2", "rgb(138, 43, 226)", "hsl(271, 76%, 53%)"],
@@ -139,7 +139,7 @@ var groups = [
     ["thistle", "#d8bfd8", "rgb(216, 191, 216)", "hsl(300, 24%, 80%)"],
     ["orchid", "#da70d6", "rgb(218, 112, 214)", "hsl(302, 59%, 65%)"],
   ]],
-  ["pink", "Pinks", 7, [
+  ["pink", "Pinks", [
     ["mediumvioletred", "#c71585", "rgb(199, 21, 133)", "hsl(322, 81%, 43%)"],
     ["deeppink", "#ff1493", "rgb(255, 20, 147)", "hsl(328, 100%, 54%)"],
     ["hotpink", "#ff69b4", "rgb(255, 105, 180)", "hsl(330, 100%, 71%)"],
@@ -148,7 +148,7 @@ var groups = [
     ["pink", "#ffc0cb", "rgb(255, 192, 203)", "hsl(350, 100%, 88%)"],
     ["lightpink", "#ffb6c1", "rgb(255, 182, 193)", "hsl(351, 100%, 86%)"],
   ]],
-  ["neutral", "Neutrals", 16, [
+  ["neutral", "Neutrals", [
     ["black", "#000000", "rgb(0, 0, 0)", "hsl(0, 0%, 0%)"],
     ["dimgray", "#696969", "rgb(105, 105, 105)", "hsl(0, 0%, 41%)"],
     ["dimgrey", "#696969", "rgb(105, 105, 105)", "hsl(0, 0%, 41%)"],

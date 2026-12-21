@@ -5,11 +5,10 @@ var html = "";
 
 for (var g = 0; g < groups.length; g++) {
   var label = groups[g][1];
-  var count = groups[g][2];
-  var list = groups[g][3];
+  var list = groups[g][2];
 
   html += "<div class='group' id='" + groups[g][0] + "'>";
-  html += "<div class='group-head'><h2>" + label + "</h2><span class='group-count'>" + count + "</span></div>";
+  html += "<div class='group-head'><h2>" + label + "</h2><span class='group-count'>" + list.length + "</span></div>";
 
   for (var i = 0; i < list.length; i++) {
     var c = list[i];
