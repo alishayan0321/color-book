@@ -1,4 +1,4 @@
-# Swatchbook — CSS colour codes
+# Color Book — CSS colour codes
 
 All 148 CSS named colours on one page, grouped by hue: **Reds, Oranges, Yellows, Greens, Cyans,
 Blues, Purples, Pinks, Neutrals**. Each row has the colour patch, the name and its **HEX**, **RGB**

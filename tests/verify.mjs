@@ -1,4 +1,4 @@
-﻿/* SWATCHBOOK verification - headless Chrome, real assertions, real screenshots.
+﻿/* COLOR BOOK verification - headless Chrome, real assertions, real screenshots.
    Usage: node tests/verify.mjs [--headful]
    Playwright is loaded from the npx cache on this machine; override with SWATCH_PLAYWRIGHT. */
 import path from "node:path";
@@ -54,7 +54,7 @@ async function main() {
     String(await page.locator("section.group").count()));
   check("no table markup", (await page.locator("table, tr, td, th").count()) === 0);
   check("one script tag", (await page.locator("script").count()) === 1);
-  check("page title names Swatchbook", (await page.title()).includes("Swatchbook"), await page.title());
+  check("page title names Color Book", (await page.title()).includes("Color Book"), await page.title());
 
   /* groups and their counts */
   const labels = await page.locator(".group-head h2").allInnerTexts();
