@@ -49,10 +49,11 @@ async function main() {
   /* structure */
   const rows = page.locator(".row");
   check("148 colour rows", (await rows.count()) === 148, String(await rows.count()));
-  check("148 colour chips", (await page.locator(".row .chip").count()) === 148);
+  check("148 colour swatches", (await page.locator(".row").count()) === 148);
   check("9 colour groups", (await page.locator("section.group").count()) === 9,
     String(await page.locator("section.group").count()));
   check("no table markup", (await page.locator("table, tr, td, th").count()) === 0);
+  check("no sticky labels bar", (await page.locator(".labels").count()) === 0);
   check("one script tag", (await page.locator("script").count()) === 1);
   check("page title names Color Book", (await page.title()).includes("Color Book"), await page.title());
 
@@ -80,15 +81,16 @@ async function main() {
   check("every row shows three codes", (await page.locator(".row").evaluateAll(
     (rows) => rows.every((r) => r.querySelectorAll(".code").length === 3))));
 
-  const hexOf = async (name) => page.locator(`.row[data-name="${name}"] .code`).first().innerText();
+  const rowFor = (name) => page.locator(".name", { hasText: new RegExp("^" + name + "$", "i") }).locator("..");
+  const hexOf = async (name) => rowFor(name).locator(".code").first().innerText();
   check("aliceblue hex is #f0f8ff", (await hexOf("aliceblue")).trim() === "#f0f8ff", await hexOf("aliceblue"));
-  const rgbOf = await page.locator('.row[data-name="aliceblue"] .code').nth(1).innerText();
-  const hslOf = await page.locator('.row[data-name="aliceblue"] .code').nth(2).innerText();
+  const rgbOf = await rowFor("aliceblue").locator(".code").nth(1).innerText();
+  const hslOf = await rowFor("aliceblue").locator(".code").nth(2).innerText();
   check("aliceblue rgb is rgb(240, 248, 255)", rgbOf.trim() === "rgb(240, 248, 255)", rgbOf);
   check("aliceblue hsl is hsl(208, 100%, 97%)", hslOf.trim() === "hsl(208, 100%, 97%)", hslOf);
   check("neutrals contain black and white",
-    (await page.locator('section#neutral .row[data-name="black"]').count()) === 1 &&
-    (await page.locator('section#neutral .row[data-name="white"]').count()) === 1);
+    (await page.locator("section#neutral .name", { hasText: /^black$/ }).count()) === 1 &&
+    (await page.locator("section#neutral .name", { hasText: /^white$/ }).count()) === 1);
 
   /* no filter box any more */
   check("no filter input on the page", (await page.locator("input").count()) === 0);
@@ -102,7 +104,7 @@ async function main() {
   check("toast announces the copy", (await page.locator("#toast").innerText()).includes("copied"),
     await page.locator("#toast").innerText());
 
-  await page.locator('.row[data-name="aliceblue"] .code').nth(1).click();
+  await rowFor("aliceblue").locator(".code").nth(1).click();
   await page.waitForTimeout(250);
   const clip2 = await page.evaluate(() => navigator.clipboard.readText());
   check("clicking RGB copies the rgb() form", /^rgb\(\d+, \d+, \d+\)$/.test(clip2), clip2);

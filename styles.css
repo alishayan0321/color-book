@@ -25,13 +25,6 @@ body {
 
 /* the one column every part of the page shares */
 .head,
-.labels,
-.group,
-.foot {
-  max-width: 1080px;
-  margin: 0 auto;
-}
-
 /* ---------- title ---------- */
 
 .head { padding: 56px 0 26px; }
@@ -50,35 +43,6 @@ body {
   color: var(--muted);
 }
 
-/* ---------- column labels, sticky so you never lose them ---------- */
-
-.labels,
-.row {
-  display: grid;
-  grid-template-columns: 44px 230px 96px 152px 168px;
-  justify-content: start;
-  align-items: center;
-  gap: 0 10px;
-}
-
-.labels {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  padding: 10px 0;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-  text-transform: uppercase;
-  background: var(--bg);
-  border-bottom: 1px solid var(--rule);
-}
-
-.labels .chip { visibility: hidden; }
-
-.labels .name,
-.labels .code-h { font-family: var(--sans); }
 
 /* ---------- one group of colours ---------- */
 
@@ -113,17 +77,25 @@ body {
 
 /* ---------- one colour ---------- */
 
-.row { padding: 7px 0; }
+.row {
+  display: grid;
+  grid-template-columns: 44px 230px 96px 152px 168px;
+  justify-content: start;
+  align-items: center;
+  gap: 0 10px;
+  padding: 7px 0;
+}
 
-.row:hover { background: #0f1413; }
-
-.chip {
+.row::before {
+  content: "";
   width: 26px;
   height: 26px;
   border-radius: 5px;
   background: var(--c);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
 }
+
+.row:hover { background: #0f1413; }
 
 .name {
   font-family: var(--mono);
@@ -199,9 +171,7 @@ body {
 
   .head { padding-top: 32px; }
   .head h1 { font-size: 26px; }
-  .labels { display: none; }
-
-  .group { padding-top: 26px; }
+    .group { padding-top: 26px; }
   .group-head { flex-wrap: wrap; }
 
   .row {
@@ -213,7 +183,7 @@ body {
     padding: 9px 0;
   }
 
-  .row .chip { grid-area: chip; width: 22px; height: 22px; }
+  .row::before { width: 22px; height: 22px; }
   .row .name { grid-area: name; }
 
   .row .code:nth-of-type(1),
@@ -229,4 +199,5 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .toast { transition: none; }
 }
+
 
