@@ -1,0 +1,18 @@
+/* the page */
+body { font-family: Arial, sans-serif; background: #f2f2f2; margin: 20px; }
+
+/* group heading and the grid of cards */
+.grouphead { font-size: 22px; font-weight: bold; margin: 25px 0 10px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+
+/* one card */
+.card { background: white; border: 1px solid #ddd; border-radius: 10px; overflow: hidden; }
+.block { height: 90px; background: var(--c); }
+.body { padding: 10px; }
+.name { font-weight: bold; margin-bottom: 6px; }
+.code { display: flex; justify-content: space-between; font-size: 12px; padding: 3px 0; cursor: pointer; }
+.k { color: gray; }
+
+/* the "copied" message: hidden until it gets the class "show" */
+.toast { display: none; position: fixed; bottom: 20px; right: 20px; background: green; color: white; padding: 10px 16px; border-radius: 8px; }
+.toast.show { display: block; }

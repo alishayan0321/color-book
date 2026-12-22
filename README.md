@@ -9,7 +9,16 @@ index.html    23 lines  the page: title, the intro paragraph, and where the list
 styles.css   166 lines  the styling (dark by default)
 app.js        38 lines  draws the list from colours.js, then copyText()
 colours.js   169 lines  every colour as [name, hex, rgb, hsl], in its group
+cards/         a second view: the same colours as cards instead of a table
 ```
+
+## The cards view
+
+`cards/cards.html` shows every colour as a card — a colour block, the name, and the three codes
+clickable one by one. It has its own copy of the data (`cards/colours.js`) because its groups are
+drawn differently: Reds, Oranges, Yellows, Greens, Blues, Purples, Pinks, Browns, Whites and Greys.
+
+Live: **https://alishayan0321.github.io/color-book/cards/cards.html**
 
 ## Run it
 
