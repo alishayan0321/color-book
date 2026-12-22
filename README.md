@@ -1,31 +1,23 @@
-# Color Book — CSS colour codes
+# Color Book — every colour as a card
 
-All 148 CSS named colours, grouped by hue: **Reds, Oranges, Yellows, Greens, Cyans, Blues,
-Purples, Pinks, Neutrals**. Every row has the colour patch, the name, and its **HEX**, **RGB** and
-**HSL** code. Click a code and it is copied to your clipboard.
+All 148 CSS named colours, one card each: a colour block, the name, and the **HEX**, **RGB** and
+**HSL** codes — click a code and it is copied. The cards are grouped by hue:
+
+**Reds 8 · Oranges 12 · Yellows 10 · Greens 20 · Blues 27 · Purples 19 · Pinks 6 · Browns 12 ·
+Whites and Greys 34**
 
 ```
-index.html    23 lines  the page: title, the intro paragraph, and where the list goes
-styles.css   166 lines  the styling (dark by default)
-app.js        38 lines  draws the list from colours.js, then copyText()
+index.html    20 lines  the page: a title, one line of instructions, and an empty box
+cards.js      59 lines  two loops build every card from the data, and copyText() copies a code
+cards.css     18 lines  the card, the grid and the copied message
 colours.js   169 lines  every colour as [name, hex, rgb, hsl], in its group
-cards/         a second view: the same colours as cards instead of a table
 ```
-
-## The cards view
-
-`cards/cards.html` shows every colour as a card — a colour block, the name, and the three codes
-clickable one by one. It has its own copy of the data (`cards/colours.js`) because its groups are
-drawn differently: Reds, Oranges, Yellows, Greens, Blues, Purples, Pinks, Browns, Whites and Greys.
-
-Live: **https://alishayan0321.github.io/color-book/cards/cards.html**
 
 ## Run it
 
 Live: **https://alishayan0321.github.io/color-book/**
 
-Double-click `index.html`. It needs no server, no build step and no network — the three files sit
-next to it and the browser does the rest.
+Or double-click `index.html` — no server, no build step, no network.
 
 ## Edit it
 
@@ -35,8 +27,11 @@ To add or fix a colour, edit **`colours.js`**. One line is one colour:
 ["maroon", "#800000", "rgb(128, 0, 0)", "hsl(0, 100%, 25%)"],
 ```
 
-Move that line into another group's list to change which group it appears in; the count next to
-the group name is worked out from the list itself.
+Move that line into another group's list to change which group it appears in — the count in the
+group heading is worked out from the list itself, so nothing else needs editing.
+
+To change what a card looks like, edit the HTML template inside `cards.js` (the block between the
+backticks) or the rules in `cards.css`.
 
 ## Credit
 
