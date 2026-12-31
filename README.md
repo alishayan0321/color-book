@@ -1,5 +1,7 @@
 # Color Book — every colour as a card
 
+**Last updated: 31 December 2026.**
+
 All 148 CSS named colours, one card each: a colour block, the name, and the **HEX**, **RGB** and
 **HSL** codes — click a code and it is copied. The cards are grouped by hue:
 
@@ -7,30 +9,44 @@ All 148 CSS named colours, one card each: a colour block, the name, and the **HE
 Whites and Greys 34**
 
 ```
-index.html    1,510 lines  the page: header with the tool bar, nine hue sections holding 148 cards, and the inline script
-cards.css       349 lines  the card, the grid, the copy rows, the tool bar and the copied message
+index.html     1.3 KB   the page shell: header, tool bar, an empty <main> and <div id="toast">
+cards.css      6.9 KB   the card, the grid, the copy rows, the tool bar and the copied message
+app.js        16.8 KB   the colour data and every behaviour — loops build the whole page
 ```
 
 ## Run it
 
 Live: **https://alishayan0321.github.io/color-book/**
 
-Or double-click `index.html` — no server, no build step, no network.
+Or double-click `index.html` — no server, no build step, no network, no libraries.
+
+## Nothing is hard-coded in the HTML
+
+There is not a single colour card, tag or section written by hand in `index.html`. The page is an
+empty shell; `app.js` owns all 148 colours as plain data and builds every element in loops:
+
+- **`FAMILIES`** — an array of nine objects, each with a `name` and a `colours` array of
+  `[name, hex, rgb, hsl]` rows. One row is one colour.
+- **`build()`** — loops `FAMILIES`, then each family's `colours`, creating every `<section>`, `<h2>`
+  (with its count), `.grid`, `.card`, `.block`, `.name` and the three `.code` rows with
+  `document.createElement`. Nothing is injected as HTML.
+- **`tools()`** — loops the family names to create the hue chips, then filters the cards by name,
+  hex or rgb as you type, and combines that with the active chip.
+
+Change one row in `FAMILIES` and the card, its swatch, its three codes and the family count all
+follow — there is no markup to edit.
 
 ## What the cards do
 
-- **148 cards, 9 hue families.** Each family is a `<section>` with its name and a live count in the
-  heading. The colours run Reds → Oranges → Yellows → Greens → Blues → Purples → Pinks → Browns →
-  Whites and Greys.
+- **148 cards, 9 hue families.** Each family heading shows a live count.
 - **Search as you type.** The search box filters cards live by name, hex or rgb value — `sky` shows
   the three sky blues, `#00b` narrows to deepskyblue. Escape clears it.
 - **Hue chips.** One chip per family plus `All 148`; a chip narrows the page to that family, and it
   combines with the search. The live counter reads e.g. `27 colours`, and the empty state says which
   search found nothing.
-- **Copy visible HEX.** Copies `#rrggbb  name` lines for every card currently on screen, so a
-  filtered set can be pasted straight into a stylesheet or notes.
-- **One card, three codes.** Every card is painted with its own colour (`--c`), carries the keyword
-  in monospace, and lists HEX, RGB and HSL. All three formats are click-to-copy.
+- **Copy visible HEX.** Copies `#rrggbb  name` lines for every card currently on screen.
+- **One card, three codes.** Every card is painted with its own colour (`--c`) and lists HEX, RGB
+  and HSL. All three formats are click-to-copy, by mouse or with Enter/Space on the focused row.
 - **Hover feedback.** Hovering a card lifts it slightly, shows a small hex chip on the swatch, and
   a `copy` hint beside the colour name. Hovering a code row highlights that row.
 - **Copied flash.** Clicking a code copies the value through `navigator.clipboard.writeText()`,
@@ -38,31 +54,22 @@ Or double-click `index.html` — no server, no build step, no network.
   after 1.4 seconds.
 - **Graceful failure.** If the browser blocks clipboard access, the toast says
   `copy blocked — select the code and press Ctrl+C` so the value can still be copied by hand.
-- **Keyboard and motion.** Code rows are focusable and show a visible focus ring; the lift and
-  hover transitions are disabled under `prefers-reduced-motion`.
+- **Keyboard and motion.** Code rows are focusable and show a visible focus ring; transitions are
+  disabled under `prefers-reduced-motion`.
 - **Responsive by construction.** The grid is `repeat(auto-fill, minmax(196px, 1fr))`, dropping to
   `150px` tracks under 600 px, so no media queries are needed for the desktop layout.
 
 ## Edit it
 
-Every card lives directly in **`index.html`**. One card looks like this:
+Every colour lives in **`app.js`**, in the `FAMILIES` array near the top. One row looks like this:
 
-```html
-<div class="card" style="--c:#800000">
-  <div class="block" data-hex="#800000"></div>
-  <div class="body">
-    <div class="name">maroon</div>
-    <div class="code" onclick="copyText(this)"><div class="k">HEX</div><div class="v">#800000</div></div>
-    <div class="code" onclick="copyText(this)"><div class="k">RGB</div><div class="v">rgb(128, 0, 0)</div></div>
-    <div class="code" onclick="copyText(this)"><div class="k">HSL</div><div class="v">hsl(0, 100%, 25%)</div></div>
-  </div>
-</div>
+```js
+["maroon", "#800000", "rgb(128, 0, 0)", "hsl(0, 100%, 25%)"],
 ```
 
-To add or fix a colour, edit its card (or move it to another family's section). To change what a
-card looks like, edit the rules in **`cards.css`** — the colour tokens sit in the `:root` block at
-the top. The search, chips and copy-visible behaviour all live in the inline `<script>` at the
-bottom of `index.html`.
+Move that row into another family's `colours` list to change which group it appears in — the count
+in the heading is `family.colours.length`, so nothing else needs editing. To change what a card
+looks like, edit the rules in **`cards.css`**; the colour tokens sit in the `:root` block at the top.
 
 ## Data note
 
